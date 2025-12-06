@@ -1,0 +1,25 @@
+services:
+  server:
+    build: ./backend
+    container_name: express-server
+    ports:
+      - "3000:3000"
+    networks:
+      - fullstack-net
+    restart: unless-stopped
+    environment:
+      - PORT=3000
+  client:
+    build: ./client
+    container_name: react-client
+    ports:
+      - "5173:3000"
+    networks:
+      - fullstack-net
+    depends_on:
+      - server
+    restart: unless-stopped
+
+networks:
+  fullstack-net:
+    driver: bridge
